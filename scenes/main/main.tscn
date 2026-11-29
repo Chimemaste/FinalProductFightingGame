@@ -1,0 +1,100 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/stages/stage.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/characters/fighter.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/game/camera_controller.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/game/round_manager.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/ui/ui_manager.gd" id="6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/backgrounds/background1.png" id="8"]
+
+[sub_resource type="RectangleShape2D" id="RectShape"]
+size = Vector2(3840, 20)
+
+[sub_resource type="SystemFont" id="TimesNR"]
+font_names = PackedStringArray("Times New Roman")
+font_weight = 700
+
+[node name="Stage" type="Node2D"]
+script = ExtResource("1")
+left_boundary = -800
+right_boundary = 800
+floor_y = 0
+
+[node name="BackgroundLayer" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Background" type="TextureRect" parent="BackgroundLayer"]
+texture = ExtResource("8")
+position = Vector2(-2880, -1620)
+size = Vector2(7680, 4320)
+stretch_mode = 0
+
+[node name="Ground" type="ColorRect" parent="."]
+color = Color(0.4, 0.4, 0.45, 1)
+position = Vector2(-1920, 300)
+size = Vector2(3840, 40)
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(0, 310)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("RectShape")
+
+[node name="P1Fighter" type="CharacterBody2D" parent="."]
+script = ExtResource("2")
+player_id = 0
+opponent_path = NodePath("../P2Fighter")
+debug_color = Color(0.3, 0.6, 1.0, 1)
+position = Vector2(-300, 220)
+
+[node name="P2Fighter" type="CharacterBody2D" parent="."]
+script = ExtResource("2")
+player_id = 1
+opponent_path = NodePath("../P1Fighter")
+debug_color = Color(1.0, 0.3, 0.3, 1)
+position = Vector2(300, 220)
+
+[node name="CameraController" type="Camera2D" parent="."]
+position = Vector2(0, -460)
+script = ExtResource("4")
+p1_fighter = NodePath("../P1Fighter")
+p2_fighter = NodePath("../P2Fighter")
+
+[node name="RoundManager" type="Node" parent="."]
+script = ExtResource("5")
+p1_fighter = NodePath("../P1Fighter")
+p2_fighter = NodePath("../P2Fighter")
+stage = NodePath("..")
+
+[node name="UIManager" type="CanvasLayer" parent="."]
+script = ExtResource("6")
+round_label = NodePath("RoundLabel")
+timer_label = NodePath("TimerLabel")
+round_manager = NodePath("../RoundManager")
+
+[node name="HealthDebugLabel" type="Label" parent="UIManager"]
+groups = ["ui"]
+position = Vector2(20, 20)
+size = Vector2(500, 40)
+theme_override_font_sizes/font_size = 22
+text = "P1 HP: 1000 | P2 HP: 1000"
+
+[node name="TimerLabel" type="Label" parent="UIManager"]
+position = Vector2(1840, 40)
+size = Vector2(160, 80)
+theme_override_fonts/font = SubResource("TimesNR")
+theme_override_font_sizes/font_size = 56
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "99"
+
+[node name="RoundLabel" type="Label" parent="UIManager"]
+position = Vector2(1440, 540)
+size = Vector2(960, 120)
+theme_override_fonts/font = SubResource("TimesNR")
+theme_override_font_sizes/font_size = 96
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "ROUND 1"

@@ -1,0 +1,185 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="2D Fighting Game"
+config/description="A 2D fighting game built with Godot 4"
+run/main_scene="res://scenes/main/main_menu.tscn"
+config/features=PackedStringArray("4.5")
+config/icon="res://icon.svg"
+
+[autoload]
+
+GameManager="*res://scripts/autoload/game_manager.gd"
+InputManager="*res://scripts/autoload/input_manager.gd"
+MusicManager="*res://scripts/autoload/music_manager.gd"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/mode=2
+window/size/initial_position_type=0
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/hitbox_editor/plugin.cfg")
+
+[input]
+
+jp1_left={
+"deadzone": 0.5,
+"events": [{
+"keycode": 65,
+"type": 0
+}]
+}
+jp1_right={
+"deadzone": 0.5,
+"events": [{
+"keycode": 68,
+"type": 0
+}]
+}
+jp1_up={
+"deadzone": 0.5,
+"events": [{
+"keycode": 87,
+"type": 0
+}]
+}
+jp1_down={
+"deadzone": 0.5,
+"events": [{
+"keycode": 83,
+"type": 0
+}]
+}
+jp1_light_punch={
+"deadzone": 0.5,
+"events": [{
+"keycode": 74,
+"type": 0
+}]
+}
+jp1_medium_punch={
+"deadzone": 0.5,
+"events": [{
+"keycode": 75,
+"type": 0
+}]
+}
+jp1_heavy_punch={
+"deadzone": 0.5,
+"events": [{
+"keycode": 76,
+"type": 0
+}]
+}
+jp1_light_kick={
+"deadzone": 0.5,
+"events": [{
+"keycode": 85,
+"type": 0
+}]
+}
+jp1_medium_kick={
+"deadzone": 0.5,
+"events": [{
+"keycode": 73,
+"type": 0
+}]
+}
+jp1_heavy_kick={
+"deadzone": 0.5,
+"events": [{
+"keycode": 79,
+"type": 0
+}]
+}
+jp2_left={
+"deadzone": 0.5,
+"events": [{
+"keycode": 4194319,
+"type": 0
+}]
+}
+jp2_right={
+"deadzone": 0.5,
+"events": [{
+"keycode": 4194321,
+"type": 0
+}]
+}
+jp2_up={
+"deadzone": 0.5,
+"events": [{
+"keycode": 4194320,
+"type": 0
+}]
+}
+jp2_down={
+"deadzone": 0.5,
+"events": [{
+"keycode": 4194322,
+"type": 0
+}]
+}
+jp2_light_punch={
+"deadzone": 0.5,
+"events": [{
+"keycode": 49,
+"type": 0
+}]
+}
+jp2_medium_punch={
+"deadzone": 0.5,
+"events": [{
+"keycode": 50,
+"type": 0
+}]
+}
+jp2_heavy_punch={
+"deadzone": 0.5,
+"events": [{
+"keycode": 51,
+"type": 0
+}]
+}
+jp2_light_kick={
+"deadzone": 0.5,
+"events": [{
+"keycode": 52,
+"type": 0
+}]
+}
+jp2_medium_kick={
+"deadzone": 0.5,
+"events": [{
+"keycode": 53,
+"type": 0
+}]
+}
+jp2_heavy_kick={
+"deadzone": 0.5,
+"events": [{
+"keycode": 54,
+"type": 0
+}]
+}
+
+[physics]
+
+2d/default_gravity=980
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0

@@ -1,0 +1,15 @@
+# Godot 4+ cache and generated files
+.godot/
+*.translation
+
+# Exported builds (distributed via GitHub Releases, too large for git)
+*.exe
+*.pck
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+
+# Local tooling config
+.claude/
+CLAUDE.md
